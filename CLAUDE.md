@@ -61,8 +61,7 @@ This package is the Kafka driver for swift-events. Read this before changing any
   release, tags it, and writes the notes from `.github/release.yml`. A major bump is refused
   there and is cut by hand.
 - Consumers pin by tag, never by branch or path.
-- Not released yet. `Package.swift` depends on swift-events' `main` branch until swift-events has
-  a tag; replace it with the tagged URL before the first release. The API breakage check in
+- Not released yet. The API breakage check in
   `.github/workflows/ci.yml` is off until 1.0.0.
 
 ## CI
