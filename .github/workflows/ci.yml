@@ -17,10 +17,10 @@ concurrency:
 jobs:
   ci:
     name: CI
-    uses: swift-microservices/ci/.github/workflows/library.yml@cbf337bd0589d1dd72a12039eba45959b105d15c  # 1.0.0
+    # FIXME: the commit that adds kafka_image, ahead of the release that carries it. Pin that
+    # release's commit once it is out.
+    uses: swift-microservices/ci/.github/workflows/library.yml@c27ac4955975715d41d8aac46ddd745cb395f300  # kafka-image
     with:
       api_breakage_check_enabled: false
-      linux_swift_versions: '["6.3", "6.4", "nightly-main", "nightly-6.4.x"]'
-      linux_host_archs: '["x86_64", "aarch64"]'
-      enable_linux_static_sdk_build: true
-      docs_check_targets: "EventsKafka"
+      kafka_image: apache/kafka:4.1.0
+      foundation_linking_check_excluded_products: '["EventsKafka"]'
