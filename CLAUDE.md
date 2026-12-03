@@ -69,8 +69,14 @@ This package is the Kafka driver for swift-events. Read this before changing any
 
 The standard library CI from the swift-microservices-architect skill
 ([A library's CI workflows](https://github.com/swift-microservices/swift-microservices-architect-skill/blob/main/skills/swift-microservices-architect/references/delivery.md#a-librarys-ci-workflows)).
-Open before the first pull request:
+Exceptions:
 
-- The ci repository's `library.yml` starts a Postgres or a Valkey beside the tests and has no
-  input for a Kafka broker. Until it has one, the delivery suite fails in CI, as it does
-  anywhere `KAFKA_HOST` is unset.
+- `kafka_image: apache/kafka:4.1.0` runs the tests in the ci repository's `tests.yml` beside a
+  Kafka service, one plaintext KRaft node, because swiftlang's `swift_package_test.yml` cannot
+  attach one. The tests reach it through `KAFKA_HOST` and `KAFKA_PORT`.
+- The Foundation linking check skips `EventsKafka`
+  (`foundation_linking_check_excluded_products`): it depends on swift-kafka-client, which links
+  full Foundation. Owned code imports no Foundation. Remove the exclusion when swift-kafka-client
+  no longer requires full Foundation.
+- `library.yml` is pinned to the ci commit that adds `kafka_image`, ahead of the release that
+  carries it. Pin that release's commit once it is out.
