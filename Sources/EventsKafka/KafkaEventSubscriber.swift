@@ -15,7 +15,7 @@ public import ServiceLifecycle
 ///
 /// ```swift
 /// var consumerConfig = KafkaConsumerConfig()
-/// consumerConfig.consumptionStrategy = .group(id: "catalog", topics: [loanEventsTopic])
+/// consumerConfig.consumptionStrategy = .group(id: "catalog", topics: [KafkaTopic(rawValue: loanEventsTopic)])
 /// consumerConfig.enableAutoOffsetStore = false
 /// consumerConfig.autoOffsetReset = .earliest
 ///
