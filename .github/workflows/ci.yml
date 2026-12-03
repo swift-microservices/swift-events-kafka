@@ -17,9 +17,7 @@ concurrency:
 jobs:
   ci:
     name: CI
-    # FIXME: the commit that adds kafka_image, ahead of the release that carries it. Pin that
-    # release's commit once it is out.
-    uses: swift-microservices/ci/.github/workflows/library.yml@c27ac4955975715d41d8aac46ddd745cb395f300  # kafka-image
+    uses: swift-microservices/ci/.github/workflows/library.yml@3efead0d2ad7ce0dc4a684cfca261ec8a4573c12  # 1.9.0
     with:
       api_breakage_check_enabled: false
       kafka_image: apache/kafka:4.1.0
