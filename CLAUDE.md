@@ -78,5 +78,3 @@ Exceptions:
   (`foundation_linking_check_excluded_products`): it depends on swift-kafka-client, which links
   full Foundation. Owned code imports no Foundation. Remove the exclusion when swift-kafka-client
   no longer requires full Foundation.
-- `library.yml` is pinned to the ci commit that adds `kafka_image`, ahead of the release that
-  carries it. Pin that release's commit once it is out.
